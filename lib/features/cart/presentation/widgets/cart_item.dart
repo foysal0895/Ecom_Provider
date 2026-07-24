@@ -1,53 +1,93 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../../../app/app_colors.dart';
 import '../../../../app/asset_path.dart';
 import '../../../../app/constants.dart';
 import '../../../shared/widgets/inc_dec_button.dart';
+import '../../data/model/cart_models.dart';
+import '../provider/cart_list_provider.dart';
 
-class CardItem extends StatelessWidget {
-  const CardItem({
-    super.key,
-  });
+class CartItem extends StatelessWidget {
+  const CartItem({super.key, required this.cartItemModel});
+
+  final CartItemModel cartItemModel;
 
   @override
   Widget build(BuildContext context) {
     return Card(
-
+      color: Colors.white,
+      margin: .symmetric(horizontal: 16, vertical: 4),
       child: Row(
         children: [
-          Image.asset(AssetPaths.dummyPng,width: 100,),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Image.asset(AssetPaths.dummyPng, width: 100),
+          ),
           Expanded(
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text("New year Special Shoe",style: TextStyle(
-                              fontSize:16,fontWeight: .w500
-                          ),),
-                          Text('color:red,size x')
-                        ],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Column(
+                spacing: 8,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: .start,
+                          children: [
+                            Text(
+                              cartItemModel.product.title,
+                              style: TextStyle(fontSize: 16),
+                            ),
+                            Text(
+                              'Color: ${cartItemModel.color ?? ''}   Size: ${cartItemModel.size ?? ''}',
+                              style: TextStyle(color: Colors.black54),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    IconButton(onPressed: (){}, icon:Icon(Icons.delete_outline),)
-                  ],
-                ),
-                const SizedBox(height: 8,),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text("${Constants.takaSign}1000,000,00",),
-                    IncrementDecrementButton(),
-
-                  ],
-                )
-              ],
+                      IconButton(
+                        onPressed: () {
+                          // TODO: Implement delete cart api
+                        },
+                        icon: Icon(Icons.delete_outline),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    mainAxisAlignment: .spaceBetween,
+                    children: [
+                      Text(
+                        '${Constants.takaSign}${cartItemModel.product.price}',
+                        style: TextStyle(
+                          fontWeight: .w600,
+                          fontSize: 18,
+                          color: AppColors.themeColor,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 90,
+                        child: IncDecButton(
+                          maxCount: cartItemModel.product.quantity,
+                          minCount: 1,
+                          initialValue: cartItemModel.quantity,
+                          onChange: (int value) {
+                            context
+                                .read<CartListProvider>()
+                                .updateCartItemQuantity(
+                              cartItemModel.id,
+                              value,
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          )
+          ),
         ],
       ),
     );

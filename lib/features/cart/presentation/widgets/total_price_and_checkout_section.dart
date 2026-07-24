@@ -1,44 +1,41 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../app/app_colors.dart';
 import '../../../../app/constants.dart';
+import '../provider/cart_list_provider.dart';
 
-class TotalPriceAndCheckOutSection extends StatelessWidget {
-  const TotalPriceAndCheckOutSection({
-    super.key,
-  });
+class TotalPriceAndCheckoutSection extends StatelessWidget {
+  const TotalPriceAndCheckoutSection({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(16),
+      padding: .all(16),
       decoration: BoxDecoration(
-        color: AppColors.themeColor.withAlpha(40),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: .only(topLeft: .circular(8), topRight: .circular(8)),
+        color: AppColors.themeColor.withAlpha(30),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: .spaceBetween,
         children: [
           Column(
+            crossAxisAlignment: .start,
             children: [
-              Text("Total Price"),
+              Text('Total Price', style: TextStyle(fontWeight: .w600)),
               Text(
-                "${Constants.takaSign}1000,000,00",
+                '${Constants.takaSign}${context.read<CartListProvider>().totalPrice}',
                 style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: .w600,
+                  fontSize: 18,
                   color: AppColors.themeColor,
                 ),
               ),
             ],
           ),
           SizedBox(
-            width: 130,
-            child: FilledButton(
-              onPressed: () {},
-              child: Text("Checkout"),
-            ),
+            width: 140,
+            child: FilledButton(onPressed: () {}, child: Text('Checkout')),
           ),
         ],
       ),

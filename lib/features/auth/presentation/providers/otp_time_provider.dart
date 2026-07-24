@@ -2,8 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 
-class OtpTimeProvider extends ChangeNotifier{
-  final int secondsForResendOtp ;
+class OtpTimeProvider extends ChangeNotifier {
+  final int secondsForResendOtp;
+
   Timer? _timer;
   int _secondsLeft = 0;
 
@@ -11,14 +12,14 @@ class OtpTimeProvider extends ChangeNotifier{
 
   OtpTimeProvider(this.secondsForResendOtp);
 
-  void startTimer(){
+  void startTimer() {
     _timer?.cancel();
-    _secondsLeft= secondsForResendOtp;
-    _timer = Timer.periodic(Duration(seconds: 1),(timer){
-      if(_secondsLeft == 1){
+    _secondsLeft = secondsForResendOtp;
+    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
+      if (_secondsLeft == 1) {
         _timer?.cancel();
-        _secondsLeft= 0;
-      }else{
+        _secondsLeft = 0;
+      } else {
         _secondsLeft--;
       }
       notifyListeners();
@@ -30,5 +31,4 @@ class OtpTimeProvider extends ChangeNotifier{
     _timer?.cancel();
     super.dispose();
   }
-
 }

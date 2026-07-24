@@ -1,5 +1,5 @@
-import 'package:ecom_craftybey/app/app_colors.dart';
-import 'package:ecom_craftybey/app/asset_path.dart';
+
+import 'package:ecom_craftybey/features/home/presentation/provider/home_slider_provider.dart';
 import 'package:ecom_craftybey/features/home/presentation/widgets/home_carousel_slider.dart';
 import 'package:ecom_craftybey/features/home/presentation/widgets/product_search_bar.dart';
 import 'package:ecom_craftybey/features/shared/providers/main_nav_holder_provider.dart';
@@ -19,6 +19,8 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,7 +32,16 @@ class _HomeScreenState extends State<HomeScreen> {
             spacing: 16,
             children: [
               ProductSearchBar(),
-              HomeCarouselSlider(),
+              Consumer<HomeSlidersProvider>(
+                builder: (context,homeSliderProvider,_) {
+                  if(homeSliderProvider.getSlidersInProgress){
+                    return SizedBox(
+                        height: 180,
+                        child: Center(child: CircularProgressIndicator()));
+                  }
+                  return HomeCarouselSlider(sliders: homeSliderProvider.sliders);
+                }
+              ),
               SectionHeader(
                 headerText: 'All Category',
                 onTapSeeAll: () {
@@ -47,7 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
               SingleChildScrollView(
                 scrollDirection: .horizontal,
                 child: Row(
-                  children: [1, 2, 3, 4, 5].map((e) => ProductCard()).toList(),
+                 // children: [1, 2, 3, 4, 5].map((e) => ProductCard()).toList(),
                 ),
               ),
               SectionHeader(
@@ -59,7 +70,7 @@ class _HomeScreenState extends State<HomeScreen> {
               SingleChildScrollView(
                 scrollDirection: .horizontal,
                 child: Row(
-                  children: [1, 2, 3, 4, 5].map((e) => ProductCard()).toList(),
+                 // children: [1, 2, 3, 4, 5].map((e) => ProductCard()).toList(),
                 ),
               ),
 

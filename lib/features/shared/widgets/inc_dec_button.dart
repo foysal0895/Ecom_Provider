@@ -1,64 +1,74 @@
+
 import 'package:flutter/material.dart';
 
-class IncrementDecrementButton extends StatefulWidget {
-  const IncrementDecrementButton({super.key});
+import '../../../app/app_colors.dart';
+
+class IncDecButton extends StatefulWidget {
+  const IncDecButton({
+    super.key,
+    required this.maxCount,
+    required this.minCount,
+    required this.initialValue,
+    required this.onChange,
+  });
+
+  final int maxCount;
+  final int minCount;
+  final int initialValue;
+  final Function(int) onChange;
 
   @override
-  State<IncrementDecrementButton> createState() => _IncrementDecrementButtonState();
+  State<IncDecButton> createState() => _IncDecButtonState();
 }
 
-class _IncrementDecrementButtonState extends State<IncrementDecrementButton> {
-  int quantity = 1;
+class _IncDecButtonState extends State<IncDecButton> {
+  int _counter = 0;
 
-  void increment() {
-    setState(() {
-      quantity++;
-    });
-  }
-
-  void decrement() {
-    if (quantity > 1) {
-      setState(() {
-        quantity--;
-      });
-    }
+  @override
+  void initState() {
+    super.initState();
+    _counter = widget.initialValue;
   }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade300),
-        borderRadius: BorderRadius.circular(30),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          InkWell(
-            onTap: decrement,
-            child: const CircleAvatar(
-              radius: 16,
-              child: Icon(Icons.remove, size: 18),
-            ),
-          ),
-          const SizedBox(width: 16),
-          Text(
-            quantity.toString(),
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(width: 16),
-          InkWell(
-            onTap: increment,
-            child: const CircleAvatar(
-              radius: 16,
-              child: Icon(Icons.add, size: 18),
-            ),
-          ),
-        ],
+    return Row(
+      mainAxisAlignment: .spaceBetween,
+      children: [
+        _iconButton(Icons.remove, () {
+          if (_counter > widget.minCount) {
+            _counter--;
+            widget.onChange(_counter);
+            setState(() {});
+          }
+        },
+        _counter<=widget.minCount,
+        ),
+
+        Text('$_counter', style: TextStyle(fontSize: 24)),
+        _iconButton(Icons.add, () {
+          if (_counter < widget.maxCount) {
+            _counter++;
+            widget.onChange(_counter);
+            setState(() {});
+          }
+        },
+            _counter>=widget.maxCount
+        ),
+      ],
+    );
+  }
+
+  Widget _iconButton(IconData icon, VoidCallback onTap, bool isDisabled) {
+    return GestureDetector(
+      onTap:isDisabled ? null : onTap,
+      child: Container(
+        padding: .all(4),
+        decoration: BoxDecoration(
+          color: isDisabled? Colors.grey : AppColors.themeColor,
+          borderRadius: .circular(4),
+        ),
+        child: Icon(icon, color: Colors.white, size: 20,),
       ),
     );
   }

@@ -1,73 +1,79 @@
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../app/app_colors.dart';
+import '../../data/models/slider_model.dart';
 
 class HomeCarouselSlider extends StatefulWidget {
-  const HomeCarouselSlider({super.key});
+  const HomeCarouselSlider({super.key, required this.sliders});
+
+  final List<SliderModel> sliders;
 
   @override
   State<HomeCarouselSlider> createState() => _HomeCarouselSliderState();
 }
 
 class _HomeCarouselSliderState extends State<HomeCarouselSlider> {
-
   final ValueNotifier<int> _selectedIndex = ValueNotifier(0);
 
   @override
   Widget build(BuildContext context) {
     return Column(
+      spacing: 8,
       children: [
         CarouselSlider(
           options: CarouselOptions(
-              height: 180,
-              viewportFraction: 1,
             autoPlay: true,
-            onPageChanged: (index, _){
-                _selectedIndex.value=index;
-            }
+            height: 180.0,
+            viewportFraction: 1,
+            onPageChanged: (index, _) {
+              _selectedIndex.value = index;
+            },
           ),
-          items: [1,2,3,4,5].map((i) {
+          items: widget.sliders.map((slider) {
             return Builder(
               builder: (BuildContext context) {
                 return Container(
-                    alignment: Alignment.center,
-                    width: MediaQuery.of(context).size.width,
-                    margin: EdgeInsets.symmetric(horizontal: 5.0),
-                    decoration: BoxDecoration(
-                        color: AppColors.themeColor
+                  width: MediaQuery.of(context).size.width,
+                  margin: EdgeInsets.symmetric(horizontal: 1),
+                  decoration: BoxDecoration(
+                    color: AppColors.themeColor,
+                    borderRadius: .circular(8),
+                    image: DecorationImage(
+                      image: NetworkImage(slider.photoUrl),
+                      onError: (_, _) => Icon(Icons.error_outline),
+                      fit: .cover,
                     ),
-                    child: Text('text $i', style: TextStyle(fontSize: 16.0),)
+                  ),
+                  alignment: .center,
                 );
               },
             );
           }).toList(),
         ),
-        SizedBox(height: 12),
         ValueListenableBuilder(
           valueListenable: _selectedIndex,
-          builder: (context,index,_) {
+          builder: (context, index, _) {
             return Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: .center,
               children: [
-                for(int i=0;i<5;i++)
+                for (int i = 0; i < widget.sliders.length; i++)
                   Container(
-                    height:16,
-                    width: 16,
-                    margin: .only(right:4),
+                    width: 10,
+                    height: 10,
+                    margin: .only(right: 2),
                     decoration: BoxDecoration(
-                      color:i==index ? AppColors.themeColor : Colors.grey,
-                      borderRadius:.circular(8),
+                      borderRadius: .circular(10),
+                      color: i == index
+                          ? AppColors.themeColor
+                          : Colors.grey.shade300,
                     ),
-
-                  )
+                  ),
               ],
             );
           },
-        )
+        ),
       ],
     );
-
   }
 }
