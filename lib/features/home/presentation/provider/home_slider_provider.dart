@@ -1,8 +1,6 @@
-
 import 'package:flutter/foundation.dart';
 
 import '../../../../app/get_network_caller.dart';
-import '../../../../app/urls.dart';
 import '../../../../core/service/network_caller/network_response.dart';
 import '../../data/models/slider_model.dart';
 
@@ -26,7 +24,7 @@ class HomeSlidersProvider extends ChangeNotifier {
     notifyListeners();
 
     final NetworkResponse response = await getNetworkCaller().getRequest(
-      Urls.homeSlidersUrl,
+      'slides',
     );
     if (response.isSuccess) {
       List<SliderModel> sliderModels = [];

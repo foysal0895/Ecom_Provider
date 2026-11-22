@@ -1,8 +1,6 @@
 import 'package:flutter/foundation.dart';
 
 import '../../../../app/get_network_caller.dart';
-import '../../../../app/urls.dart';
-import '../../../../core/service/network_caller/network_caller.dart';
 import '../../../../core/service/network_caller/network_response.dart';
 import '../data/product_detailes_models.dart';
 
@@ -26,7 +24,7 @@ class ProductDetailsProvider extends ChangeNotifier {
     notifyListeners();
 
     final NetworkResponse response = await getNetworkCaller().getRequest(
-      Urls.productDetailsUrl(productId),
+      'products/id/$productId',
     );
 
     if (response.isSuccess) {

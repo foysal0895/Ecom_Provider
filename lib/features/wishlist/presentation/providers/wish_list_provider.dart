@@ -1,14 +1,10 @@
 import 'package:flutter/foundation.dart';
 
 import '../../../../app/get_network_caller.dart';
-import '../../../../app/urls.dart';
-import '../../../../core/service/network_caller/network_caller.dart';
 import '../../../../core/service/network_caller/network_response.dart';
 import '../../data/models/wishlist_model.dart';
 
 class WishListProvider extends ChangeNotifier {
-  final int _productsPerPage = 32;
-
   bool _isInitialLoading = false;
 
   bool _isLoadingMore = false;
@@ -48,7 +44,7 @@ class WishListProvider extends ChangeNotifier {
 
     // Load data from API
     final NetworkResponse response = await getNetworkCaller().getRequest(
-      Urls.wishlistUrl(_currentPage, _productsPerPage),
+      'wishlist',
     );
     if (response.isSuccess) {
       List<WishlistModel> list = [];

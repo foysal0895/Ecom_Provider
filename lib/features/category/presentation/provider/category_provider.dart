@@ -1,20 +1,16 @@
 import 'package:ecom_craftybey/app/get_network_caller.dart';
-import 'package:ecom_craftybey/app/urls.dart';
 import 'package:ecom_craftybey/core/service/network_caller/network_response.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../data/models/category_model.dart';
 
-class CategoryListProvider extends ChangeNotifier{
-
-  final int _categoryPerPage = 32;
-
+class CategoryListProvider extends ChangeNotifier {
   bool _isInitialLoading = false;
   bool _isLoadingMore = false;
   String? _errorMessage;
 
   int? _lastPage;
-  int _currentPage=0;
+  int _currentPage = 0;
 
   final List<CategoryModel> _categoriesList = [];
 
@@ -23,51 +19,51 @@ class CategoryListProvider extends ChangeNotifier{
   String? get errorMessage => _errorMessage;
   List<CategoryModel> get categoriesList => _categoriesList;
 
-  Future<bool>getCategories()async{
+  Future<bool> getCategories() async {
     bool isSuccess = false;
 
-    if(_currentPage == 0 || (_lastPage !=null && _currentPage<_lastPage!)){
+    if (_currentPage == 0 || (_lastPage != null && _currentPage < _lastPage!)) {
       _currentPage++;
-    }else{
+    } else {
       return false;
     }
-    if(_currentPage == 1){
+    if (_currentPage == 1) {
       _isInitialLoading = true;
-    }else{
+    } else {
       _isLoadingMore = true;
     }
     notifyListeners();
 
     final NetworkResponse response = await getNetworkCaller().getRequest(
-      Urls.categoryListUrl(_currentPage,_categoryPerPage)
+      'categories',
     );
-    if(response.isSuccess){
-      List<CategoryModel>list=[];
-      for(Map<String, dynamic> jsonData in response.body['data']['results']){
+    if (response.isSuccess) {
+      List<CategoryModel> list = [];
+      for (Map<String, dynamic> jsonData in response.body['data']['results']) {
         list.add(CategoryModel.fromJson(jsonData));
       }
       _categoriesList.addAll(list);
       _lastPage = response.body['data']['last_page'];
       isSuccess = true;
-    }else{
+    } else {
       _errorMessage = response.errorMessage;
     }
-    if(_currentPage==1){
+    if (_currentPage == 1) {
       _isInitialLoading = false;
-    }else{
+    } else {
       _isLoadingMore = false;
     }
     notifyListeners();
 
-
     return isSuccess;
   }
 
-void refreshCategoryList(){
-    _currentPage=0;
+  void refreshCategoryList() {
+    _currentPage = 0;
     _categoriesList.clear();
     notifyListeners();
     getCategories();
   }
-bool get isLoading => _isInitialLoading || _isLoadingMore;
+
+  bool get isLoading => _isInitialLoading || _isLoadingMore;
 }

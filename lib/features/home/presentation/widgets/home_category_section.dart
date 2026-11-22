@@ -1,9 +1,7 @@
 import 'package:ecom_craftybey/features/category/presentation/provider/category_provider.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../app/app_colors.dart';
 import '../../../shared/widgets/category_card.dart';
 
 class HomeCategorySection extends StatelessWidget {

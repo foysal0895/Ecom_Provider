@@ -1,13 +1,10 @@
 import 'package:flutter/foundation.dart';
 
 import '../../../../app/get_network_caller.dart';
-import '../../../../app/urls.dart';
 import '../../../../core/service/network_caller/network_response.dart';
 import '../../../shared/data/model/product_models.dart';
 
 class ProductListProvider extends ChangeNotifier {
-  final int _productsPerPage = 32;
-
   bool _isInitialLoading = false;
 
   bool _isLoadingMore = false;
@@ -47,7 +44,7 @@ class ProductListProvider extends ChangeNotifier {
 
     // Load data from API
     final NetworkResponse response = await getNetworkCaller().getRequest(
-      Urls.productListUrl(_currentPage, _productsPerPage),
+      'products',
     );
     if (response.isSuccess) {
       List<ProductModel> list = [];

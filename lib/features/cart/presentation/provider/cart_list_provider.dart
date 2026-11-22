@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 
 import '../../../../app/get_network_caller.dart';
-import '../../../../app/urls.dart';
 import '../../../../core/service/network_caller/network_response.dart';
 import '../../data/model/cart_models.dart';
 
@@ -24,7 +23,7 @@ class CartListProvider extends ChangeNotifier {
     notifyListeners();
 
     final NetworkResponse response = await getNetworkCaller().getRequest(
-      Urls.cartListUrl,
+      'cart',
     );
     if (response.isSuccess) {
       _cartList = response.body['data']['results']

@@ -31,7 +31,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   final SignUpProvider _signUpProvider = SignUpProvider();
-  bool _enableButton = false;
 
   @override
   Widget build(BuildContext context) {

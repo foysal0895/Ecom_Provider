@@ -1,11 +1,10 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../../app/asset_path.dart';
 import 'circle_icon_button.dart';
 
-class HomeAppBar extends StatelessWidget implements PreferredSizeWidget{
+class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const HomeAppBar({
     super.key,
   });
@@ -13,7 +12,12 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget{
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: SvgPicture.asset(AssetPaths.navbarSvg),
+      title: SvgPicture.asset(
+        AssetPaths.logoSvg,
+        width: 100,
+        height: 32,
+        fit: BoxFit.contain,
+      ),
       actions: [
         CircleIconButton(
             icon: Icons.person,
@@ -34,6 +38,5 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget{
   }
 
   @override
-  // TODO: implement preferredSize
-  Size get preferredSize =>Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }

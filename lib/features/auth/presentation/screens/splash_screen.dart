@@ -1,5 +1,4 @@
 import 'package:ecom_craftybey/app/providers/auth_controller.dart';
-import 'package:ecom_craftybey/features/auth/presentation/screens/sign_up_screen.dart';
 import 'package:ecom_craftybey/features/shared/presention/presentation/main_nav_holder_screen.dart';
 import 'package:ecom_craftybey/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';

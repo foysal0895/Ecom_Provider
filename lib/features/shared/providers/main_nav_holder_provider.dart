@@ -1,5 +1,5 @@
 import 'package:ecom_craftybey/app/crafty_bay_app.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 import '../../../app/providers/auth_controller.dart';
 import '../../auth/presentation/screens/sign_in_screen.dart';
@@ -10,7 +10,7 @@ class MainNavHolderProvider extends ChangeNotifier {
   int get currentIndex => _currentIndex;
 
   Future<void> changeIndex(int index) async {
-    if (index == 2 || index == 3) {
+    if (index == 2 || index == 3 || index == 4) {
       if (await _checkUserAuthStatus() == false) {
         return;
       }
